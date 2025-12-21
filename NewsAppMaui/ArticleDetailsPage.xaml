@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NewsAppMaui.ViewModels"
+             x:Class="NewsAppMaui.ArticleDetailsPage"
+             x:DataType="vm:ArticleDetailsViewModel"
+             Shell.NavBarIsVisible="False" >
+
+    <Grid RowDefinitions="Auto,*" >
+
+        <Grid Grid.Row="0"
+              Padding="20,20,20,20"
+              ColumnDefinitions="Auto, *"              
+              Style="{StaticResource DetailsHeaderGridStyle}">
+
+            <Label Style="{StaticResource BackArrowLabelStyle}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="1"
+                   Text="NYHETSAPPEN"
+                   Style="{StaticResource PageTitleCenteredLabelStyle}" />
+        </Grid>
+
+        <Grid Grid.Row="1" BackgroundColor="{StaticResource AppBackgroundColor}">
+            <ScrollView>
+                <VerticalStackLayout Padding="16" Spacing="12">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <SwipeGestureRecognizer Direction="Right"
+                                                Swiped="OnSwipedBack" />
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Border Style="{StaticResource ImageCardBorderStyle}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="{StaticResource CornerRadiusCard}" />
+                        </Border.StrokeShape>
+
+                        <Image Source="{Binding Article.Image}"
+                               Aspect="AspectFill"
+                               HeightRequest="220" />
+                    </Border>
+
+                    <Label Text="{Binding Article.Title}"
+                           Style="{StaticResource DetailsTitleLabelStyle}" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="{Binding Article.PublishedAt, StringFormat='Publicerad: {0:yyyy-MM-dd HH:mm}'}"
+                               Style="{StaticResource ArticleMetaLabelStyle}" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="{Binding Article.Body}"
+                           Style="{StaticResource DetailsBodyLabelStyle}" />
+
+                    <Button Text="Läs mer på webben"
+                            Command="{Binding OpenInBrowserCommand}"
+                            Style="{StaticResource PrimaryActionButtonStyle}"
+                            Margin="0,16,0,0" />
+
+                    <Label Text="{Binding Article.Source.HomePageUrl}"
+                           Style="{StaticResource ArticleMetaLabelStyle}" />
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

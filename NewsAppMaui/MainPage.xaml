@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NewsAppMaui.ViewModels"
+             xmlns:model="clr-namespace:NewsAppMaui.Models"
+             x:DataType="vm:MainPageViewModel"
+             x:Class="NewsAppMaui.MainPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <Grid Grid.Row="0" Padding="20,15,20,15" ColumnDefinitions="Auto, *" BackgroundColor="{StaticResource AppBackgroundColor}">
+            <Label Text="NYHETSAPPEN"
+                   Style="{StaticResource HeaderTitleLabelStyle}"
+                   Grid.Column="0" />
+
+            <Border Grid.Column="1"
+                    HorizontalOptions="End"
+                    Style="{StaticResource CountryPillBorderStyle}">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <HorizontalStackLayout>                   
+                    <Picker ItemsSource="{Binding Countries}"
+                            SelectedItem="{Binding SelectedCountry}"
+                            ItemDisplayBinding="{Binding Name}"
+                            Style="{StaticResource CountryPickerStyle}" />
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1"
+              BackgroundColor="{StaticResource SurfaceColor}"
+              RowDefinitions="Auto,Auto,Auto">
+
+            <Border Padding="20,16,20,16"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{StaticResource CornerRadiusCard}" />
+                </Border.StrokeShape>
+
+                <SearchBar Grid.Row="2"
+                           Placeholder="Sök nyheter..."
+                           Text="{Binding SearchText}"
+                           SearchCommand="{Binding SearchCommand}"
+                           Style="{StaticResource SearchBarStyle}" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Padding="16,0,16,0" BackgroundColor="{StaticResource AppBackgroundColor}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0"
+                   Text="{Binding ErrorMessage}"
+                   Style="{StaticResource ErrorLabelStyle}" />
+
+            <ActivityIndicator Grid.Row="1"
+                               IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center"
+                               Margin="0,4,0,4" />
+
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding Articles}"
+                            ItemsLayout="VerticalList"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:NewsArticle">
+                        <Border Margin="0,0,0,16"
+                                Padding="0"
+                                BackgroundColor="{StaticResource SurfaceColor}"
+                                StrokeThickness="0">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="{StaticResource CornerRadiusCard}" />
+                            </Border.StrokeShape>
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainPageViewModel}}, Path=GotoDetailCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Border StrokeThickness="0"
+                                        BackgroundColor="Transparent">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="{StaticResource CornerRadiusInner}" />
+                                    </Border.StrokeShape>
+
+                                    <Image Source="{Binding Image}"
+                                           HeightRequest="200"
+                                           Aspect="AspectFill" />
+                                </Border>
+
+                                <VerticalStackLayout Padding="10,8,10,12" Spacing="4">
+                                    <Label Text="{Binding Title}"
+                                           Style="{StaticResource ArticleTitleLabelStyle}" />
+
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding PublishedAt, StringFormat='Publicerad: {0:yyyy-MM-dd HH:mm}'}"
+                                               Style="{StaticResource ArticleMetaLabelStyle}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid Grid.Row="3"
+              BackgroundColor="{StaticResource SurfaceColor}"
+              Padding="16,8"
+              ColumnDefinitions="*,*,*">
+
+            <Button Grid.Column="0"
+                    Text="Toppnyheter"
+                    Style="{StaticResource BottomBarButtonStyle}"
+                    Command="{Binding LoadTopHeadLinesCommand}"/>
+
+            <Button Grid.Column="1"
+                    Text="Kategorier"
+                    Style="{StaticResource BottomBarButtonStyle}"
+                    Command="{Binding GoToCategoriesCommand}" />
+
+            <Button Grid.Column="2"
+                    Text=""
+                    Style="{StaticResource BottomBarButtonStyle}" />
+        </Grid>
+
+    </Grid>
+</ContentPage>
