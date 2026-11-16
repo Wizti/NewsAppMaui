@@ -22,7 +22,7 @@ namespace NewsAppMaui
             builder.Services.AddSingleton(sp =>
             {
                 var httpClient = sp.GetRequiredService<HttpClient>();
-                const string apiKey = "api_live_zTUQwLaILXK6aizleBuyzxVMq9psSiJs02Qe4IicEjzP2U";
+                const string apiKey = "";
                 return new NewsApiClient(httpClient, apiKey);
             });
 
